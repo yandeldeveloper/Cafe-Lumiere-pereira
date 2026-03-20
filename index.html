@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Lumière — Experiencias que enamoran</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Hoja de estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       CURSOR PERSONALIZADO
+  ══════════════════════════════════════ -->
+  <div class="cursor" id="cursor"></div>
+
+  <!-- ══════════════════════════════════════
+       TOAST (notificación al agregar al carrito)
+  ══════════════════════════════════════ -->
+  <div class="toast" id="toast">☕ ¡Añadido al carrito!</div>
+
+  <!-- ══════════════════════════════════════
+       NAVEGACIÓN
+  ══════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="nav-logo">Café <span>Lumière</span></div>
+    <div class="nav-links">
+      <a href="#menu">Menú</a>
+      <a href="#combos">Combos</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+    <div class="nav-actions">
+      <button class="cart-btn" onclick="toggleCart()">
+        <span>🛍️ Carrito</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">✦ Est. 2018 · Café de Especialidad</div>
+      <h1 class="hero-title">
+        Sabores que<br>
+        <em>enamoran</em><br>
+        el alma
+      </h1>
+      <p class="hero-desc">
+        Cada taza es una historia. Cada bocado, un recuerdo.
+        Bienvenido al lugar donde el café de especialidad se encuentra
+        con la gastronomía de autor.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn-primary">Ver Menú completo →</a>
+        <a href="#combos" class="btn-outline">Nuestros combos <span>→</span></a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">47+</div>
+          <div class="stat-label">Productos artesanales</div>
+        </div>
+        <div>
+          <div class="stat-num">12K</div>
+          <div class="stat-label">Clientes felices</div>
+        </div>
+        <div>
+          <div class="stat-num">4.9★</div>
+          <div class="stat-label">Rating promedio</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=90" alt="Café de especialidad">
+      <div class="hero-overlay"></div>
+      <div class="hero-badge">
+        <div class="hero-badge-num">100%</div>
+        <div class="hero-badge-text">Ingredientes naturales</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       MARQUEE (texto desplazable)
+  ══════════════════════════════════════ -->
+  <div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN MENÚ
+  ══════════════════════════════════════ -->
+  <section class="section" id="menu">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">✦ Carta del día</div>
+        <h2 class="section-title">Nuestro <em>Menú</em></h2>
+      </div>
+      <a href="#" class="see-all">Ver todos →</a>
+    </div>
+
+    <!-- Botones de filtro por categoría -->
+    <div class="categories">
+      <button class="cat-btn active" onclick="filterProducts('todos', this)">Todos</button>
+      <button class="cat-btn" onclick="filterProducts('cafes', this)">☕ Cafés</button>
+      <button class="cat-btn" onclick="filterProducts('waffles', this)">🧇 Waffles</button>
+      <button class="cat-btn" onclick="filterProducts('crepes', this)">🥞 Crêpes</button>
+      <button class="cat-btn" onclick="filterProducts('postres', this)">🍰 Postres</button>
+      <button class="cat-btn" onclick="filterProducts('bebidas', this)">🥤 Bebidas frías</button>
+    </div>
+
+    <!-- Grilla de productos (se rellena con JS) -->
+    <div class="products-grid" id="productsGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BANNER PROMOCIONAL
+  ══════════════════════════════════════ -->
+  <div class="promo-section">
+    <div>
+      <div class="promo-tag">✦ Oferta especial</div>
+      <h2 class="promo-title">Lunes a viernes,<br><em>desayunos</em><br>con 20% off</h2>
+      <p class="promo-desc">
+        Empieza tu día con el mejor café de especialidad.
+        Cada mañana de 7am a 11am disfruta nuestros desayunos
+        completos con un descuento especial.
+      </p>
+    </div>
+    <div class="promo-img-wrap">
+      <img src="https://images.unsplash.com/photo-1504630083234-14187a9df0f5?w=600&q=90" alt="Desayuno especial">
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN COMBOS
+  ══════════════════════════════════════ -->
+  <section class="section" id="combos">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">✦ Para compartir</div>
+        <h2 class="section-title">Combos <em>especiales</em></h2>
+      </div>
+    </div>
+    <!-- Grilla de combos (se rellena con JS) -->
+    <div class="combos-grid" id="combosGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SECCIÓN TESTIMONIOS
+  ══════════════════════════════════════ -->
+  <section class="section testimonials-bg">
+    <div class="section-header">
+      <div>
+        <div class="section-tag">✦ Lo que dicen</div>
+        <h2 class="section-title">Nuestros <em>clientes</em></h2>
+      </div>
+    </div>
+    <!-- Grilla de testimonios (se rellena con JS) -->
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer id="contacto">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Café <span>Lumière</span></div>
+        <p class="footer-desc">
+          Un espacio donde el tiempo se detiene y cada momento
+          se convierte en una experiencia sensorial única.
+        </p>
+      </div>
+      <div>
+        <div class="footer-heading">Menú</div>
+        <ul class="footer-links">
+          <li><a href="#">Cafés de especialidad</a></li>
+          <li><a href="#">Waffles artesanales</a></li>
+          <li><a href="#">Crêpes gourmet</a></li>
+          <li><a href="#">Postres del día</a></li>
+          <li><a href="#">Bebidas frías</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Visítanos</div>
+        <ul class="footer-links">
+          <li><a href="#">📍 Calle 15 #5-32, Centro</a></li>
+          <li><a href="#">📍 Av. Circunvalar #72-18</a></li>
+          <li><a href="#">🕐 Lun-Vie 7am–9pm</a></li>
+          <li><a href="#">🕐 Sáb-Dom 8am–10pm</a></li>
+          <li><a href="#">📞 +57 320 456 7890</a></li>
+        </ul>
+      </div>
+      <div id="nosotros">
+        <div class="footer-heading">Síguenos</div>
+        <ul class="footer-links">
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">TikTok</a></li>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Café Lumière. Todos los derechos reservados.</div>
+      <div class="social-links">
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">🎵</a>
+        <a href="#" class="social-link">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       CARRITO (drawer lateral)
+  ══════════════════════════════════════ -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <div class="cart-title">Tu pedido 🛍️</div>
+      <button class="cart-close" onclick="toggleCart()">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" style="display:none">
+      <div class="cart-subtotal">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">$0</span>
+      </div>
+      <div class="cart-subtotal">
+        <span>Domicilio</span>
+        <span style="color:var(--sage)">Gratis 🎉</span>
+      </div>
+      <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">$0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkout()">
+        <span>Confirmar pedido</span>
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+</body>
+</html>
